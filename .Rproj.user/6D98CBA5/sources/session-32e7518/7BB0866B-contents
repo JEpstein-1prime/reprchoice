@@ -1,0 +1,9 @@
+library(reprchoice)
+
+entropy_b(c(0.25, 0.25, 0.25, 0.25), b = 2)
+representation(
+  r = 0.2,
+  m = 5,
+  theta = rep(1 / 5, 5),
+  b = 2
+)

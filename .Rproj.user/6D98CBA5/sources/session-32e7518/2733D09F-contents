@@ -1,0 +1,64 @@
+---
+title: "Untitled"
+output: html_document
+date: "2026-05-31"
+---
+
+```{r}
+
+library(reprchoice)
+test_that("point mass allocation reaches lower endpoint", {
+  R <- representation(
+    r = 0.2,
+    m = 5,
+    theta = c(1, 0, 0, 0, 0),
+    b = 2
+  )
+
+  expect_equal(R$H_theta, 0)
+  expect_equal(R$z, 0)
+  expect_equal(R$N_eff, 1)
+  expect_equal(R$H_selected, R$H_min)
+  expect_equal(R$internal_slack, log2(5))
+})
+
+test_that("uniform allocation reaches upper endpoint", {
+  R <- representation(
+    r = 0.2,
+    m = 5,
+    theta = rep(1 / 5, 5),
+    b = 2
+  )
+
+  expect_equal(R$H_theta, log2(5))
+  expect_equal(R$z, 1)
+  expect_equal(R$N_eff, 5)
+  expect_equal(R$H_selected, R$H_max)
+  expect_equal(R$internal_slack, 0)
+})
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r}
+representation(
+  r = 0.2,
+  m = 5,
+  theta = c(1, 0, 0, 0, 0),
+  b = 2
+)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
